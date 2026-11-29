@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#073b36">
+    <meta name="description" content="A voice-first healthcare information helper for families across India.">
+    <title data-i18n="documentTitle">SahayataHealth — Clear answers, one question at a time</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SahayataHealth home">
+        <span class="brand-mark" aria-hidden="true">स</span>
+        <span>Sahayata<span class="brand-light">Health</span></span>
+      </a>
+      <label class="language-control">
+        <span data-i18n="languageLabel">Language / भाषा</span>
+        <select id="languageSelect" aria-label="Choose voice language" data-i18n-aria="languageSelector">
+          <option value="hi-IN">हिन्दी · Hindi</option>
+          <option value="te-IN">తెలుగు · Telugu</option>
+          <option value="ta-IN">தமிழ் · Tamil</option>
+          <option value="kn-IN">ಕನ್ನಡ · Kannada</option>
+          <option value="mr-IN">मराठी · Marathi</option>
+          <option value="bn-IN">বাংলা · Bengali</option>
+          <option value="en-IN">English (India)</option>
+          <option value="other">Other / mixed language</option>
+        </select>
+      </label>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow" data-i18n="introEyebrow">A helpful first step for your family</p>
+        <h1 id="pageTitle"><span data-i18n="introTitle">Health questions, made clearer.</span></h1>
+        <p class="intro-copy" data-i18n="introCopy">Ask about a cashless claim, a surgery estimate, or a medicine. Speak naturally — Hindi, Telugu, Tamil, Kannada, Marathi, Bengali, English, or a mix.</p>
+      </section>
+
+      <section class="workspace" aria-label="Voice assistant" data-i18n-aria="voiceAssistant">
+        <div class="assistant-panel">
+          <div class="panel-topline">
+            <div>
+              <p class="eyebrow" data-i18n="privateHelper">YOUR PRIVATE HELPER</p>
+              <h2 data-i18n="helperQuestion">What can I help with?</h2>
+            </div>
+            <span class="privacy-chip"><span aria-hidden="true">●</span> <span data-i18n="privacy">Not saved by this app</span></span>
+          </div>
+
+          <div id="statusBox" class="status-box" data-state="idle" role="status" aria-live="polite">
+            <span id="statusIcon" class="status-icon" aria-hidden="true">✦</span>
+            <div>
+              <strong id="statusTitle" data-i18n="readyTitle">Ready when you are</strong>
+              <p id="statusText" data-i18n="readyText">Tap the mic, or type your question below.</p>
+            </div>
+          </div>
+
+          <div class="voice-stage">
+            <button id="micButton" class="mic-button" type="button" aria-label="Start speaking" data-i18n-aria="micStart">
+              <span class="mic-ripple"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11h-2Z"/></svg>
+            </button>
+            <p class="mic-caption" id="micCaption" data-i18n="micCaption">Tap to speak</p>
+            <p class="mic-help" data-i18n="micHelp">Press and hold while speaking, or tap to start / stop.</p>
+          </div>
+
+          <form id="questionForm" class="text-entry">
+            <label for="questionInput" data-i18n="textLabel">Or type what you need help with</label>
+            <div class="input-row">
+              <input id="questionInput" name="question" type="text" autocomplete="off" placeholder="Example: Why was my cashless claim queried?" data-i18n-placeholder="inputPlaceholder" maxlength="500">
+              <button class="send-button" type="submit" aria-label="Send question" data-i18n-aria="sendQuestion">
+                <span data-i18n="ask">Ask</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="samples">
+            <p class="samples-title" data-i18n="trySample">TRY A SAMPLE</p>
+            <div class="sample-list">
+              <button class="sample-button" type="button" data-sample="My cashless claim was queried for non-payable items" data-i18n="sampleTpa">Cashless claim query</button>
+              <button class="sample-button" type="button" data-sample="Is this PM-JAY knee replacement quote of 180000 reasonable?" data-i18n="samplePmjay">PM-JAY surgery quote</button>
+              <button class="sample-button" type="button" data-sample="Find the Jan Aushadhi generic for Glycomet 500 mg" data-i18n="sampleMedicine">Generic medicine match</button>
+            </div>
+          </div>
+
+          <div class="transcript-wrap" id="transcriptWrap" hidden>
+            <label class="samples-title" for="transcriptInput" data-i18n="transcriptLabel">WHAT I HEARD — EDIT IF NEEDED</label>
+            <input id="transcriptInput" class="transcript-input" type="text" maxlength="500" aria-label="Recognized speech; edit before continuing" data-i18n-placeholder="transcriptPlaceholder">
+            <button id="transcriptContinue" class="primary-button transcript-continue" type="button" data-i18n="transcriptContinue" hidden>Continue with this question</button>
+          </div>
+
+          <section id="clarifyPanel" class="clarify-panel" hidden aria-labelledby="clarifyTitle">
+            <p class="eyebrow" data-i18n="checkThat">LET'S CHECK THAT</p>
+            <h3 id="clarifyTitle">Did I hear that correctly?</h3>
+            <p id="clarifyPrompt"></p>
+            <label class="sr-only" for="confirmInput" data-i18n="editRecognized">Edit the recognized phrase or number</label>
+            <input id="confirmInput" type="text" maxlength="160">
+            <div class="clarify-actions">
+              <button id="confirmButton" class="primary-button" type="button" data-i18n="yesContinue">Yes, continue</button>
+              <button id="editButton" class="secondary-button" type="button" data-i18n="editContinue">Edit and continue</button>
+              <button id="languageFallbackButton" class="text-button" type="button" data-i18n="changeLanguage">Change language</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="helper-rail" aria-label="Available helpers" data-i18n-aria="availableHelpers">
+          <p class="eyebrow" data-i18n="helperRailTitle">THREE WAYS WE CAN HELP</p>
+          <article class="helper-card">
+            <span class="helper-icon" aria-hidden="true">↗</span>
+            <div><h3 data-i18n="cashlessTitle">Cashless claim</h3><p data-i18n="cashlessDescription">Understand a TPA query or rejection and what to ask next.</p></div>
+          </article>
+          <article class="helper-card">
+            <span class="helper-icon" aria-hidden="true">₹</span>
+            <div><h3 data-i18n="surgeryTitle">Surgery estimate</h3><p data-i18n="surgeryDescription">Compare a PM-JAY package example and check quote details.</p></div>
+          </article>
+          <article class="helper-card">
+            <span class="helper-icon" aria-hidden="true">＋</span>
+            <div><h3 data-i18n="medicineTitle">Generic medicine</h3><p data-i18n="medicineDescription">Look up sample salt, strength, and Jan Aushadhi matches.</p></div>
+          </article>
+          <div class="rail-note"><strong data-i18n="notSure">Not sure where to start?</strong><br><span data-i18n="startHelp">Just say what happened. I’ll ask one short question if I need to.</span><p class="key-status"><strong data-i18n="optionalApi">Optional API lookups:</strong> <span data-i18n="keyNotSet">key not set · sample mode</span></p></div>
+        </aside>
+      </section>
+
+      <section id="resultSection" class="result-section" hidden aria-live="polite" aria-labelledby="resultHeading">
+        <div class="result-heading">
+          <div><p class="eyebrow" data-i18n="resultEyebrow">HERE'S A PLACE TO START</p><h2 id="resultHeading" data-i18n="resultHeading">Your helpful summary</h2></div>
+          <span class="sample-badge" data-i18n="sampleInfo">SAMPLE INFORMATION</span>
+        </div>
+        <div class="result-grid">
+          <article class="result-card meaning-card"><span class="card-number">01</span><h3 data-i18n="whatMeans">What This Means</h3><div id="meaningContent"></div></article>
+          <article class="result-card match-card"><span class="card-number">02</span><h3 id="matchHeading">Rate / Generic Match</h3><div id="matchContent"></div></article>
+          <article class="result-card next-card"><span class="card-number">03</span><h3 data-i18n="whatAskNext">What to Ask Next</h3><div id="nextContent"></div></article>
+        </div>
+        <div class="result-controls">
+          <button id="repeatButton" class="secondary-button" type="button"><span aria-hidden="true">↻</span> <span data-i18n="repeat">Repeat aloud</span></button>
+          <button id="followupButton" class="secondary-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="followup">Ask a follow-up</span></button>
+          <button id="newCheckButton" class="primary-button" type="button" data-i18n="newCheck">Start a new check</button>
+        </div>
+      </section>
+
+      <section id="fallbackPanel" class="fallback-panel" hidden aria-live="polite">
+        <span class="fallback-icon" aria-hidden="true">?</span>
+        <div><h2 id="fallbackHeading">I’m not sure I understood.</h2><p id="fallbackText">Try asking about a cashless claim, a PM-JAY surgery quote, or a medicine's generic name.</p></div>
+        <button id="fallbackRetryButton" class="secondary-button" type="button" data-i18n="tryAgain">Try again</button>
+      </section>
+
+      <section class="disclaimer">
+        <span aria-hidden="true">ⓘ</span>
+        <p><strong data-i18n="disclaimerTitle">Informational only — not medical, legal, insurance, or financial advice.</strong> <span data-i18n="disclaimerBody">Sample figures and matches are illustrative, not official. Confirm details with your insurer, hospital, Jan Aushadhi Kendra, or a qualified professional.</span></p>
+      </section>
+    </main>
+    <footer><span>SahayataHealth</span><span data-i18n="footerPrivacy">Nothing is saved after you close or refresh this page.</span></footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

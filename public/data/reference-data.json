@@ -1,0 +1,151 @@
+{
+  "tpaReasons": [
+    {
+      "id": "non-payable",
+      "terms": ["non-payable", "non payable", "nonpayable", "not payable", "excluded items", "exclusions"],
+      "label": "Non-payable items",
+      "meaning": "Some items on the hospital bill may be listed as outside your policy's coverage. A query is a request for details; it is not always a final rejection. The exact decision depends on your policy wording and the insurer's response.",
+      "questions": [
+        "Which exact bill items are marked non-payable, and what is the amount for each?",
+        "Can you share the policy clause or written reason for each item?",
+        "Can the hospital submit an itemised bill or clarification for review?"
+      ]
+    },
+    {
+      "id": "medical-documents",
+      "terms": ["documents", "document", "missing papers", "reports", "investigation", "medical records", "query"],
+      "label": "More documents or information requested",
+      "meaning": "The TPA or insurer may need more information before it can process the cashless request. A query is not necessarily a denial. Ask the hospital insurance desk which document is pending and who needs to provide it.",
+      "questions": [
+        "What exact document or report is missing, and who should submit it?",
+        "What is the reference number and the response deadline?",
+        "Can the hospital confirm when the documents have been sent?"
+      ]
+    },
+    {
+      "id": "waiting-period",
+      "terms": ["waiting period", "pre-existing", "pre existing", "exclusion", "policy period"],
+      "label": "Policy waiting period or exclusion",
+      "meaning": "The insurer may be referring to a waiting period, an exclusion, or a condition in the policy. Only the policy documents and the insurer's written explanation can confirm what applies to this case.",
+      "questions": [
+        "Which policy clause and dates are being used for this decision?",
+        "Can I receive the reason in writing with the claim reference number?",
+        "Is there a review or grievance process I can use?"
+      ]
+    },
+    {
+      "id": "limit",
+      "terms": ["limit", "sum insured", "sub-limit", "sublimit", "room rent", "exhausted"],
+      "label": "Coverage limit or sub-limit",
+      "meaning": "The response may refer to a policy cap, sub-limit, or remaining coverage. The applicable amount depends on your policy and previous claims; this sample helper cannot determine your entitlement.",
+      "questions": [
+        "What limit applies, and how was the available balance calculated?",
+        "Can I see the policy clause and a written calculation?",
+        "Will any amount be reassessed after the hospital provides details?"
+      ]
+    },
+    {
+      "id": "general",
+      "terms": ["rejected", "rejection", "denied", "declined", "cashless", "claim", "tpa"],
+      "label": "Cashless request needs a written reason",
+      "meaning": "A cashless request may be pending, queried, or declined for different reasons. This sample cannot see your claim. Ask for the exact written reason and whether the hospital can send more information or request a review.",
+      "questions": [
+        "Is this a query, pending request, or final decision? Please share it in writing.",
+        "What is the claim/reference number and the policy clause involved?",
+        "Can the hospital insurance desk help submit clarification or explain next steps?"
+      ]
+    }
+  ],
+  "pmjayPackages": [
+    {
+      "id": "knee-replacement",
+      "terms": ["knee replacement", "knee", "total knee", "arthroplasty"],
+      "name": "Knee replacement (sample comparison)",
+      "referenceRupees": 90000,
+      "note": "Illustrative comparison value only; actual PM-JAY package codes, rates, eligibility, and bundled items vary by state and current official rules.",
+      "verify": [
+        "Ask the hospital for the exact PM-JAY package name/code and whether it is currently empanelled for it.",
+        "Ask which medicines, implants, room, tests, and follow-up are included in the package.",
+        "Ask for an itemised explanation of anything quoted separately and confirm it with the official scheme channel."
+      ]
+    },
+    {
+      "id": "cataract",
+      "terms": ["cataract", "eye surgery", "cataract surgery"],
+      "name": "Cataract surgery (sample comparison)",
+      "referenceRupees": 15000,
+      "note": "Illustrative comparison value only; actual PM-JAY package codes, rates, eligibility, and bundled items vary by state and current official rules.",
+      "verify": [
+        "Ask for the exact PM-JAY package name/code and the implant or lens details.",
+        "Confirm which tests, medicines, room, and follow-up visits are included.",
+        "Request a written reason and itemised detail for any separate charge."
+      ]
+    },
+    {
+      "id": "gallbladder",
+      "terms": ["gallbladder", "gall bladder", "gallstones", "cholecystectomy"],
+      "name": "Gallbladder surgery (sample comparison)",
+      "referenceRupees": 30000,
+      "note": "Illustrative comparison value only; actual PM-JAY package codes, rates, eligibility, and bundled items vary by state and current official rules.",
+      "verify": [
+        "Ask the hospital for the exact procedure and PM-JAY package code.",
+        "Confirm whether tests, medicines, room, and follow-up are bundled.",
+        "Ask for a written itemised explanation of any extra amount."
+      ]
+    },
+    {
+      "id": "hernia",
+      "terms": ["hernia", "hernia repair"],
+      "name": "Hernia repair (sample comparison)",
+      "referenceRupees": 25000,
+      "note": "Illustrative comparison value only; actual PM-JAY package codes, rates, eligibility, and bundled items vary by state and current official rules.",
+      "verify": [
+        "Ask which repair technique and package code the quote uses.",
+        "Confirm whether mesh, tests, medicines, room, and follow-up are included.",
+        "Request a written itemised explanation of any separate charges."
+      ]
+    }
+  ],
+  "medicines": [
+    {
+      "brandTerms": ["glycomet", "glycomet 500", "glycomet 500 mg"],
+      "saltTerms": ["metformin", "metformin hydrochloride"],
+      "brand": "Glycomet",
+      "salt": "Metformin hydrochloride",
+      "strength": "500 mg",
+      "form": "Tablet",
+      "generic": "Metformin hydrochloride 500 mg tablet",
+      "janAushadhi": "Check for the same salt, strength, and tablet form at a Jan Aushadhi Kendra; stock can vary."
+    },
+    {
+      "brandTerms": ["crocin", "crocin 650"],
+      "saltTerms": ["paracetamol", "acetaminophen"],
+      "brand": "Crocin",
+      "salt": "Paracetamol",
+      "strength": "650 mg",
+      "form": "Tablet",
+      "generic": "Paracetamol 650 mg tablet",
+      "janAushadhi": "Ask the Kendra for the same salt, strength, and dosage form; stock can vary."
+    },
+    {
+      "brandTerms": ["augmentin", "augmentin 625"],
+      "saltTerms": ["amoxicillin clavulanate", "amoxicillin and clavulanic acid"],
+      "brand": "Augmentin",
+      "salt": "Amoxicillin + clavulanic acid",
+      "strength": "500 mg + 125 mg",
+      "form": "Tablet",
+      "generic": "Amoxicillin 500 mg + clavulanic acid 125 mg tablet",
+      "janAushadhi": "Ask a pharmacist to verify both ingredients, strengths, and dosage form. Do not substitute without the prescriber's advice."
+    },
+    {
+      "brandTerms": ["atorva", "atorva 10"],
+      "saltTerms": ["atorvastatin", "atorvastatin calcium"],
+      "brand": "Atorva",
+      "salt": "Atorvastatin (as calcium)",
+      "strength": "10 mg",
+      "form": "Tablet",
+      "generic": "Atorvastatin 10 mg tablet",
+      "janAushadhi": "Check the same salt, strength, and form at a Jan Aushadhi Kendra; confirm with a pharmacist."
+    }
+  ]
+}
